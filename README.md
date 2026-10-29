@@ -40,6 +40,8 @@ claude plugin install tera-ads@tera-ads
 
 ### Claude (web and desktop)
 
+**[Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Tera%20Ads&connectorUrl=https%3A%2F%2Fteraads.co%2Fmcp)** opens Claude's **Add custom connector** dialog with Tera Ads and its address filled in. Check them, choose **Add**, then **Connect**, and sign in to Tera Ads. Or add it by hand:
+
 1. In Claude, open **Customize**, then **Connectors**.
 2. Choose **+ Add**, then **Add custom connector**. Name it Tera Ads, paste `https://teraads.co/mcp`, choose **Continue**, then **Add**.
 3. Choose **Connect**, sign in to Tera Ads and pick the business to share.
