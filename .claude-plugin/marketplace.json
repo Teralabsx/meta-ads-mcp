@@ -1,0 +1,20 @@
+{
+  "name": "tera-ads",
+  "owner": {
+    "name": "Tera Ads",
+    "url": "https://teraads.co"
+  },
+  "metadata": {
+    "description": "The Tera Ads plugin for Claude Code: Meta Ads with approval, undo and profit after returns."
+  },
+  "plugins": [
+    {
+      "name": "tera-ads",
+      "source": "./",
+      "description": "Meta Ads in Claude Code with approval before changes, a 7-day undo for pauses and budgets, and your store's profit after returns.",
+      "version": "1.0.0",
+      "category": "marketing",
+      "homepage": "https://teraads.co/connect"
+    }
+  ]
+}

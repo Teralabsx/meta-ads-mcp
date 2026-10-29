@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "co.teraads/connect",
+  "title": "Tera Ads",
+  "description": "Meta Ads in your AI: approval before changes, undo for pauses and budgets, profit after returns.",
+  "version": "1.0.1",
+  "websiteUrl": "https://teraads.co/connect",
+  "repository": {
+    "url": "https://github.com/Teralabsx/meta-ads-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://teraads.co/mcp"
+    }
+  ]
+}

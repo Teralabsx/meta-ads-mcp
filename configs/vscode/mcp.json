@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "tera-ads": {
+      "type": "http",
+      "url": "https://teraads.co/mcp"
+    }
+  }
+}
