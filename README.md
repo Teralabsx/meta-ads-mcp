@@ -125,6 +125,7 @@ If you only need your AI to read and change Meta ads, Meta's own ads MCP server 
 
 - [Tera Ads vs Meta's ads MCP server](https://teraads.co/compare/meta-ads-ai-connector)
 - [Tera Ads vs Pipeboard](https://teraads.co/compare/pipeboard)
+- [Tera Ads vs Adrails](https://teraads.co/compare/adrails)
 - [Tera Ads vs Madgicx](https://teraads.co/compare/madgicx)
 - [Tera Ads vs AdScale](https://teraads.co/compare/adscale)
 - [All Meta ads MCP options](https://teraads.co/meta-ads-mcp)
