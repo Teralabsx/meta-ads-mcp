@@ -7,7 +7,18 @@
     "url": "https://teraads.co"
   },
   "homepage": "https://teraads.co/connect",
+  "documentationUrl": "https://teraads.co/connect",
+  "supportUrl": "https://teraads.co/support",
   "repository": "https://github.com/Teralabsx/meta-ads-mcp",
   "license": "MIT",
-  "keywords": ["meta-ads", "facebook-ads", "instagram-ads", "mcp", "shopify", "profit", "roas", "advertising"]
+  "keywords": [
+    "meta-ads",
+    "facebook-ads",
+    "instagram-ads",
+    "mcp",
+    "shopify",
+    "profit",
+    "roas",
+    "advertising"
+  ]
 }
