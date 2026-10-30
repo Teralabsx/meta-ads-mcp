@@ -133,7 +133,7 @@ for (const field of ["logo", "composerIcon"]) {
 const cases = openai.extensions?.["com.openai"]?.review?.test_cases ?? {};
 if ((cases.positive ?? []).length !== 5 || (cases.negative ?? []).length !== 3) fail(OPENAI, "review needs exactly 5 positive and 3 negative test cases");
 for (const item of cases.positive ?? []) {
-  for (const key of ["description", "prompt", "tools_triggered", "expected_behavior"]) if (!item[key]) fail(OPENAI, `a positive case lacks ${key}`);
+  for (const field of ["description", "prompt", "tools_triggered", "expected_behavior"]) if (!item[field]) fail(OPENAI, `a positive case lacks ${field}`);
   for (const tool of (item.tools_triggered ?? "").split(/,\s*/)) if (!tools.has(tool)) fail(OPENAI, `test case triggers unknown tool ${tool}`);
 }
 for (const item of cases.negative ?? []) if (!item.description || !item.prompt) fail(OPENAI, "a negative case needs a description and a prompt");
@@ -147,7 +147,7 @@ if (process.argv.includes("--live")) {
   for (const page of pages) {
     // Only ever fetch teraads.co itself, and never follow a redirect elsewhere.
     const url = new URL(page);
-    if (url.hostname !== "teraads.co" || url.username || url.password || url.port) { fail("links", `${page} is not a teraads.co page`); continue; }
+    if (url.hostname !== "teraads.co" || url.port || page.includes("@")) { fail("links", `${page} is not a teraads.co page`); continue; }
     const response = await fetch(url, { redirect: "manual" }).catch((error) => ({ status: error.message }));
     if (response.status !== 200) fail("links", `${page} returned ${response.status}`);
   }
