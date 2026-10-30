@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Checks that this repo says only what the Tera Ads server does: tool names, the server address,
 // the repo name, the skills and the wording of the safety promises. `--live` also opens every
 // teraads.co link. Node 18 or later, no packages.
