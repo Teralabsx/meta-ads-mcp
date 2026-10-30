@@ -66,6 +66,27 @@ Add [`configs/cursor/mcp.json`](configs/cursor/mcp.json) to `~/.cursor/mcp.json`
 
 Add [`configs/vscode/mcp.json`](configs/vscode/mcp.json) to `.vscode/mcp.json`, or run **MCP: Add Server** from the Command Palette. Start the server, sign in to Tera Ads, then switch Tera Ads on under **Configure Tools** in Chat.
 
+### Codex
+
+```bash
+codex mcp add tera-ads --url https://teraads.co/mcp
+codex mcp login tera-ads
+```
+
+The login opens Tera Ads in your browser. The Codex IDE extension and app use the same setting.
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/Teralabsx/meta-ads-mcp
+```
+
+Then run `/mcp auth tera-ads` in Gemini CLI and sign in to Tera Ads. The extension also loads [`GEMINI.md`](GEMINI.md), which tells Gemini when to use Tera Ads.
+
+### Let your assistant use it by itself
+
+Copy [`GEMINI.md`](GEMINI.md) into your project's CLAUDE.md, AGENTS.md or GEMINI.md. It tells your assistant to reach for Tera Ads on Meta ads, ROAS and profit questions, and how to read the answers.
+
 ## What you can ask
 
 | Ask | What your AI looks up |

@@ -1,6 +1,6 @@
 # Tera Ads tools
 
-The 27 tools your AI gets from `https://teraads.co/mcp`. The change tools follow the choice you made for the connection: make changes, ask you first, or read only.
+The 28 tools your AI gets from `https://teraads.co/mcp`. The change tools follow the choice you made for the connection: make changes, ask you first, or read only.
 
 ## Your business
 
@@ -50,6 +50,12 @@ Everything new starts paused. One budget change can at most triple a budget or c
 |---|---|---|
 | `list_recent_changes` | Changes made to the business's ads through Tera Ads, newest first, with before and after and whether each can still be undone | `limit` |
 | `get_change_status` | Where one change stands: `pending_approval`, `succeeded`, `failed` or `outcome_unknown` | `change_id` |
+
+## Your allowance
+
+| Tool | What it returns | Main inputs |
+|---|---|---|
+| `get_usage` | Calls used and left this period, when the count resets (UTC) and your plan. Free: it never uses a call, and it still answers once the allowance is spent | none |
 
 ## What a change returns
 

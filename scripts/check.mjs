@@ -38,9 +38,11 @@ for (const file of Object.keys(text).filter((f) => f.endsWith(".json"))) {
   try { json[file] = JSON.parse(text[file]); } catch (error) { fail(file, `not valid JSON (${error.message})`); }
 }
 
-// The tool list: 27 unique names, and docs/tools.md lists exactly these.
+// The tool list: 28 unique names, and docs/tools.md lists exactly these.
+const TOOL_COUNT = 28;
 const tools = new Set(json["tools.json"] ?? []);
-if (tools.size !== 27 || (json["tools.json"] ?? []).length !== 27) fail("tools.json", `expected 27 unique tools, found ${tools.size}`);
+if (tools.size !== TOOL_COUNT || (json["tools.json"] ?? []).length !== TOOL_COUNT) fail("tools.json", `expected ${TOOL_COUNT} unique tools, found ${tools.size}`);
+if (!text["docs/tools.md"].includes(`The ${TOOL_COUNT} tools`)) fail("docs/tools.md", `must say The ${TOOL_COUNT} tools`);
 const documented = new Set([...text["docs/tools.md"].matchAll(/^\| `([a-z_]+)` \|/gm)].map((m) => m[1]));
 for (const tool of tools) if (!documented.has(tool)) fail("docs/tools.md", `missing ${tool}`);
 for (const tool of documented) if (!tools.has(tool)) fail("docs/tools.md", `lists unknown tool ${tool}`);
@@ -63,10 +65,12 @@ for (const [file, body] of Object.entries(text)) {
     if (url !== SERVER) fail(file, `server address ${url} is not ${SERVER}`);
   }
 }
-for (const file of [".mcp.json", "configs/cursor/mcp.json", "configs/vscode/mcp.json"]) {
+for (const file of [".mcp.json", "configs/cursor/mcp.json", "configs/vscode/mcp.json", "gemini-extension.json"]) {
   const servers = json[file]?.mcpServers ?? json[file]?.servers ?? {};
-  if (servers["tera-ads"]?.url !== SERVER) fail(file, `tera-ads must point at ${SERVER}`);
+  if ((servers["tera-ads"]?.url ?? servers["tera-ads"]?.httpUrl) !== SERVER) fail(file, `tera-ads must point at ${SERVER}`);
 }
+if (json["gemini-extension.json"]?.version !== json[".claude-plugin/plugin.json"]?.version) fail("gemini-extension.json", "version must match plugin.json");
+if (!text[json["gemini-extension.json"]?.contextFileName ?? ""]) fail("gemini-extension.json", "contextFileName must name a file in the repo");
 
 // One repo name everywhere.
 const repo = (json[".claude-plugin/plugin.json"]?.repository ?? "").replace("https://github.com/", "");
@@ -101,9 +105,44 @@ for (const skill of skills) {
 const count = { 6: "six" }[skills.length];
 if (!count || !text["README.md"].includes(`${count} skills`)) fail("README.md", `skill count must say ${skills.length}`);
 
+// The ChatGPT and Codex package (OpenAI's plugin portal limits).
+const OPENAI = "openai/.codex-plugin/plugin.json";
+const openai = json[OPENAI] ?? {};
+const face = openai.interface ?? {};
+const limits = { displayName: 30, shortDescription: 30, longDescription: 4000, developerName: 80 };
+for (const [field, max] of Object.entries(limits)) {
+  if (!face[field] || face[field].length > max) fail(OPENAI, `interface.${field} is required and at most ${max} characters`);
+}
+if (!openai.description || openai.description.length > 4000) fail(OPENAI, "description is required and at most 4000 characters");
+for (const field of ["version", "skills", "category"].filter((f) => !(openai[f] ?? face[f]))) fail(OPENAI, `${field} is required`);
+if (!openai.author?.name) fail(OPENAI, "author.name is required");
+if (openai.mcpServers || openai.apps || openai.hooks) fail(OPENAI, "the server address goes in the portal, not the package");
+const caps = face.capabilities ?? [];
+if (!caps.length || caps.length > 20 || caps.some((c) => c.length > 120)) fail(OPENAI, "1-20 capabilities of at most 120 characters");
+const prompts = face.defaultPrompt ?? [];
+if (prompts.length > 3 || new Set(prompts).size !== prompts.length || prompts.some((p) => p.length > 128)) fail(OPENAI, "at most 3 unique default prompts of at most 128 characters");
+for (const field of ["websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"]) {
+  if (!/^https:\/\/teraads\.co(\/[\w/-]*)?$/.test(face[field] ?? "")) fail(OPENAI, `${field} must be a teraads.co https page`);
+}
+for (const field of ["brandColor", "brandColorDark"]) if (!/^#[0-9A-F]{6}$/i.test(face[field] ?? "")) fail(OPENAI, `${field} must be #RRGGBB`);
+for (const field of ["logo", "composerIcon"]) {
+  const path = (face[field] ?? "").replace(/^\.\//, "openai/");
+  if (!text[path]) fail(OPENAI, `${field} ${face[field]} is missing`);
+  else if (path.endsWith(".svg") && !/<svg[^>]*\swidth="(\d+)"[^>]*\sheight="\1"/.test(text[path])) fail(path, "an SVG icon needs equal width and height");
+}
+const cases = openai.extensions?.["com.openai"]?.review?.test_cases ?? {};
+if ((cases.positive ?? []).length !== 5 || (cases.negative ?? []).length !== 3) fail(OPENAI, "review needs exactly 5 positive and 3 negative test cases");
+for (const item of cases.positive ?? []) {
+  for (const key of ["description", "prompt", "tools_triggered", "expected_behavior"]) if (!item[key]) fail(OPENAI, `a positive case lacks ${key}`);
+  for (const tool of (item.tools_triggered ?? "").split(/,\s*/)) if (!tools.has(tool)) fail(OPENAI, `test case triggers unknown tool ${tool}`);
+}
+for (const item of cases.negative ?? []) if (!item.description || !item.prompt) fail(OPENAI, "a negative case needs a description and a prompt");
+if (/pipeboard|madgicx|adrails|adspirer|ryze|gomarble/i.test(text[OPENAI] ?? "")) fail(OPENAI, "never names another product");
+
 // --live: every teraads.co page linked from the docs opens.
 if (process.argv.includes("--live")) {
   const pages = new Set(docs.flatMap((file) => [...text[file].matchAll(/https:\/\/teraads\.co(?=[/?#\s`"')\]]|$)[^\s`"')\]]*/g)].map((m) => m[0])));
+  for (const field of ["websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"]) if (face[field]) pages.add(face[field]);
   pages.delete(SERVER);
   for (const page of pages) {
     // Only ever fetch teraads.co itself, and never follow a redirect elsewhere.

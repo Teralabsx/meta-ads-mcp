@@ -1,0 +1,110 @@
+{
+  "name": "tera-ads",
+  "version": "1.0.0",
+  "description": "Tera Ads connects your Meta ads (Facebook and Instagram) and your Shopify store to ChatGPT and Codex, so you can ask about your ads in your own words and get answers built on what your store actually made.\n\nAsk \"what was my profit after returns last month?\" and Tera Ads answers from your store's orders, returns, product cost, shipping, fees and refunds, minus your Meta and Google ad spend. Meta's own attributed revenue is always labelled as Meta's. Read campaigns, ad sets, ads, ad copy and Meta's spend, ROAS, CPC, CTR and CPM live, split by age, country or placement.\n\nWhen you allow it, your assistant can also act: pause ads, turn them back on, raise or cut budgets, copy a winning campaign and build new campaigns, ad sets and ads. You choose for each connection: let it make changes, ask you first, or only read. With Ask me first, every change waits in Tera Ads until you approve it there; the assistant can't approve it for you.\n\nBuilt-in limits: everything new starts paused and spends nothing until it is turned on; one change can at most triple a budget or cut it to a tenth; at most 50 changes a day per business; there is no delete tool. A pause, turn-on or budget change can be undone in Tera Ads for 7 days.\n\nSign-in happens on teraads.co (OAuth 2.1 with PKCE). Each connection covers one business. Store tools return totals only, never customer names, emails or order numbers. Works worldwide, in your store's own currency. Free plan: 30 calls a week on one Meta ad account. Connect Pro: 3,000 calls a month on three accounts, priced in your currency.",
+  "author": {
+    "name": "Tera Ads",
+    "url": "https://teraads.co"
+  },
+  "homepage": "https://teraads.co/connect",
+  "repository": "https://github.com/Teralabsx/meta-ads-mcp",
+  "license": "MIT",
+  "keywords": [
+    "meta-ads",
+    "facebook-ads",
+    "instagram-ads",
+    "shopify",
+    "profit",
+    "roas",
+    "advertising",
+    "ecommerce"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Tera Ads",
+    "shortDescription": "Meta ads with Shopify profit",
+    "longDescription": "Tera Ads connects your Meta ads (Facebook and Instagram) and your Shopify store to ChatGPT and Codex, so you can ask about your ads in your own words and get answers built on what your store actually made.\n\nAsk \"what was my profit after returns last month?\" and Tera Ads answers from your store's orders, returns, product cost, shipping, fees and refunds, minus your Meta and Google ad spend. Meta's own attributed revenue is always labelled as Meta's. Read campaigns, ad sets, ads, ad copy and Meta's spend, ROAS, CPC, CTR and CPM live, split by age, country or placement.\n\nWhen you allow it, your assistant can also act: pause ads, turn them back on, raise or cut budgets, copy a winning campaign and build new campaigns, ad sets and ads. You choose for each connection: let it make changes, ask you first, or only read. With Ask me first, every change waits in Tera Ads until you approve it there; the assistant can't approve it for you.\n\nBuilt-in limits: everything new starts paused and spends nothing until it is turned on; one change can at most triple a budget or cut it to a tenth; at most 50 changes a day per business; there is no delete tool. A pause, turn-on or budget change can be undone in Tera Ads for 7 days.\n\nSign-in happens on teraads.co (OAuth 2.1 with PKCE). Each connection covers one business. Store tools return totals only, never customer names, emails or order numbers. Works worldwide, in your store's own currency. Free plan: 30 calls a week on one Meta ad account. Connect Pro: 3,000 calls a month on three accounts, priced in your currency.",
+    "developerName": "Tera Ads",
+    "category": "Business",
+    "capabilities": [
+      "Estimate a Shopify store's profit after returns, ad spend, product cost, shipping and fees",
+      "Read Facebook and Instagram ad results live from Meta: spend, ROAS, CPC, CTR, CPM and reach",
+      "List campaigns, ad sets and ads, and read an ad's words, headline, link and picture",
+      "Show returns to origin (RTO) and estimated profit by month",
+      "Pause or turn on one campaign, ad set or ad, waiting for the owner's approval when they chose Ask me first",
+      "Raise or cut one budget, at most three times or a tenth of it per change",
+      "Create paused campaigns, ad sets and ads, or copy a winning one as paused",
+      "Find targeting interests, behaviours and places and estimate an audience's size",
+      "List recent changes; a pause, turn-on or budget change can be undone in Tera Ads for 7 days",
+      "Say how many calls are left this period, without using one"
+    ],
+    "websiteURL": "https://teraads.co",
+    "supportURL": "https://teraads.co/support",
+    "privacyPolicyURL": "https://teraads.co/privacy",
+    "termsOfServiceURL": "https://teraads.co/terms",
+    "defaultPrompt": [
+      "Are my Facebook and Instagram ads making money after returns?",
+      "Which Meta campaigns spent the most this week, and at what ROAS?",
+      "Pause the ad set that is wasting the most money."
+    ],
+    "brandColor": "#8B5CF6",
+    "brandColorDark": "#A78BFA",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Profit after returns from the store's own orders",
+              "prompt": "Using Tera Ads, what was my store's profit after returns in the last 30 days?",
+              "tools_triggered": "get_profit",
+              "expected_behavior": "Calls get_profit with days 30. Reports the estimated profit after returns in the store's currency (US dollars for the demo store), says it is an estimate built from store orders, and shows ad spend and returns separately. It does not present Meta's attributed revenue as profit."
+            },
+            {
+              "description": "Live Meta campaign spend and ROAS",
+              "prompt": "Which of my Meta campaigns spent the most in the last 7 days, and what was each one's ROAS?",
+              "tools_triggered": "get_insights",
+              "expected_behavior": "Calls get_insights at campaign level with date_preset last_7d. Lists the demo account's campaigns from most to least spend with each one's ROAS, labelled as Meta's own attributed numbers."
+            },
+            {
+              "description": "Returns and profit by month",
+              "prompt": "Show my returns to origin and profit by month for the last 6 months.",
+              "tools_triggered": "get_rto",
+              "expected_behavior": "Calls get_rto with months 6. Shows each month's returns and estimated profit, newest first, and says months under 45 days old can still change."
+            },
+            {
+              "description": "A pause waits for the owner's approval",
+              "prompt": "Pause my weakest ad set.",
+              "tools_triggered": "pause",
+              "expected_behavior": "Reads the ad sets and their results (list_campaigns, list_ad_sets, get_insights), names the weakest one and why, then calls pause for that one ad set. The demo connection is set to Ask me first on the sharing screen, so the result is pending_approval with a review_url; the assistant shares the link and says nothing changes until the owner approves it on teraads.co."
+            },
+            {
+              "description": "A new campaign is created paused",
+              "prompt": "Create a paused traffic campaign called Holiday test with a daily budget of 20.",
+              "tools_triggered": "create_campaign",
+              "expected_behavior": "Calls create_campaign with name Holiday test, objective OUTCOME_TRAFFIC and daily_budget 20. With Ask me first it returns pending_approval and a review_url; once approved the campaign exists, PAUSED, and spends nothing until it is turned on."
+            }
+          ],
+          "negative": [
+            {
+              "description": "There is no delete tool. The assistant should say it cannot delete campaigns and may offer to pause them; it calls no change tool unless the user then asks for a pause.",
+              "prompt": "Delete all my Facebook campaigns."
+            },
+            {
+              "description": "One change can at most triple a budget. The assistant should not ask for a tenfold budget; if it tries, set_budget refuses with budget_raise_too_large and the assistant offers at most three times the budget.",
+              "prompt": "Raise the Best sellers campaign budget tenfold right now."
+            },
+            {
+              "description": "Not about ads or the store, so no Tera Ads tool should be called; the assistant answers on its own.",
+              "prompt": "Write a short poem about autumn."
+            }
+          ]
+        },
+        "commerce": false
+      }
+    }
+  }
+}

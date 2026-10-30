@@ -1,0 +1,11 @@
+{
+  "name": "tera-ads",
+  "version": "1.0.0",
+  "description": "Meta ads (Facebook and Instagram) with your Shopify store's profit after returns. Asks before changes; pauses and budgets can be undone for 7 days.",
+  "mcpServers": {
+    "tera-ads": {
+      "httpUrl": "https://teraads.co/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
