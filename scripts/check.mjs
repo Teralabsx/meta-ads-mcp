@@ -148,13 +148,27 @@ if (process.argv.includes("--live")) {
   const pages = new Set(docs.flatMap((file) => [...text[file].matchAll(/https:\/\/teraads\.co(?=[/?#\s`"')\]]|$)[^\s`"')\]]*/g)].map((m) => m[0])));
   for (const field of ["websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"]) if (face[field]) pages.add(face[field]);
   pages.delete(SERVER);
-  for (const page of pages) {
-    // Only ever fetch teraads.co itself, and never follow a redirect elsewhere.
+  // Only ever fetch teraads.co itself, and never follow a redirect elsewhere.
+  let pending = [...pages].filter((page) => {
     const url = new URL(page);
-    if (url.hostname !== "teraads.co" || url.port || page.includes("@")) { fail("links", `${page} is not a teraads.co page`); continue; }
-    const response = await fetch(url, { redirect: "manual" }).catch((error) => ({ status: error.message }));
-    if (response.status !== 200) fail("links", `${page} returned ${response.status}`);
+    const ours = url.hostname === "teraads.co" && !url.port && !page.includes("@");
+    if (!ours) fail("links", `${page} is not a teraads.co page`);
+    return ours;
+  });
+  const open = (page) => fetch(new URL(page), { redirect: "manual", signal: AbortSignal.timeout(20000) })
+    .then((response) => ({ status: response.status, retry: response.status >= 500 }))
+    .catch((error) => ({ status: `${error.message}${error.cause?.code ? ` (${error.cause.code})` : ""}`, retry: true }));
+  // A page that doesn't answer, or answers with a server error, is tried again 10 and 30 seconds later, so a
+  // moment's network trouble on the machine running this is not reported as a broken link. A 404 fails at once.
+  const results = new Map();
+  for (const wait of [0, 10_000, 30_000]) {
+    if (!pending.length) break;
+    if (wait) console.log(`trying ${pending.length} page(s) again in ${wait / 1000}s`);
+    await new Promise((resolve) => setTimeout(resolve, wait));
+    for (const page of pending) results.set(page, await open(page));
+    pending = pending.filter((page) => results.get(page).retry);
   }
+  for (const [page, { status }] of results) if (status !== 200) fail("links", `${page} returned ${status}`);
   console.log(`checked ${pages.size} teraads.co pages`);
 }
 
