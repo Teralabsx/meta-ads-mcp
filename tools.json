@@ -1,4 +1,4 @@
-["get_business_status","get_latest_report","get_store_sales","get_profit","get_rto","get_checkout",
+["get_business_status","get_latest_report","get_store_sales","get_profit","get_ads_review","get_rto","get_checkout",
  "list_campaigns","list_ad_sets","list_ads","get_ad_creative","get_insights","get_meta_performance",
  "list_pages","list_pixels","search_interests","search_behaviors","search_locations","estimate_audience",
  "pause","resume","set_budget","create_campaign","create_ad_set","create_ad","duplicate",

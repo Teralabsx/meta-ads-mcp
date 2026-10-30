@@ -1,6 +1,6 @@
 # Tera Ads tools
 
-The 28 tools your AI gets from `https://teraads.co/mcp`. The change tools follow the choice you made for the connection: make changes, ask you first, or read only.
+The 29 tools your AI gets from `https://teraads.co/mcp`. The change tools follow the choice you made for the connection: make changes, ask you first, or read only.
 
 ## Your business
 
@@ -10,6 +10,7 @@ The 28 tools your AI gets from `https://teraads.co/mcp`. The change tools follow
 | `get_latest_report` | Whether a Tera Ads report is ready, with how many findings and suggestions it has. The full report stays in Tera Ads | none |
 | `get_store_sales` | Shopify orders and order value per completed day, by currency, with no customer details | `days` (1–30) |
 | `get_profit` | Estimated profit: store sales minus returns, product cost, Meta and Google ad spend, shipping, fees and refunds | `days` (1–90) |
+| `get_ads_review` | Every campaign that spent, judged on profit after this store's usual returns at the owner's own costs: losing money, around break-even, making money or too little data. Gives the store's break-even ROAS and one next step per campaign, with the tool that does it | `date_preset` (`last_7d`, `last_14d`, `last_30d`), `limit` (1–50) |
 | `get_rto` | Returns (RTO) and estimated profit for each month, booked to the month the order was placed | `months` (1–12) |
 | `get_checkout` | For stores on GoKwik: orders through its checkout, cash-on-delivery return rates by risk level, and where shoppers leave. Totals only | `days` (7–90) |
 

@@ -94,6 +94,7 @@ Copy [`GEMINI.md`](GEMINI.md) into your project's CLAUDE.md, AGENTS.md or GEMINI
 | "What was my profit after returns in the last 30 days?" | `get_profit` |
 | "Meta says my ROAS is 3. What did my store actually make?" | `get_insights`, `get_profit` |
 | "Which campaigns spent the most this week, and what did they bring in?" | `get_insights` |
+| "Which campaigns lose money after returns, and what should I do about them?" | `get_ads_review` |
 | "Which ads spent money in the last 14 days without a sale?" | `get_insights` at ad level |
 | "Pause those three ads." | `pause` |
 | "Raise the budget of my best ad set by 20%." | `list_ad_sets`, `set_budget` |

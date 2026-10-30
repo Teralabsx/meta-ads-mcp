@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "tera-ads": {
+      "type": "streamable-http",
+      "url": "https://teraads.co/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "defaultScopes": [
+              "olympus.read",
+              "olympus.propose",
+              "openid",
+              "email"
+            ],
+            "oidcEnabled": true,
+            "oidcUserinfoEndpoint": "https://teraads.co/userinfo",
+            "oidcScopesSupported": [
+              "openid",
+              "email"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

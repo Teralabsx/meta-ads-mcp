@@ -37,8 +37,8 @@ for (const file of Object.keys(text).filter((f) => f.endsWith(".json"))) {
   try { json[file] = JSON.parse(text[file]); } catch (error) { fail(file, `not valid JSON (${error.message})`); }
 }
 
-// The tool list: 28 unique names, and docs/tools.md lists exactly these.
-const TOOL_COUNT = 28;
+// The tool list: 29 unique names, and docs/tools.md lists exactly these.
+const TOOL_COUNT = 29;
 const tools = new Set(json["tools.json"] ?? []);
 if (tools.size !== TOOL_COUNT || (json["tools.json"] ?? []).length !== TOOL_COUNT) fail("tools.json", `expected ${TOOL_COUNT} unique tools, found ${tools.size}`);
 if (!text["docs/tools.md"].includes(`The ${TOOL_COUNT} tools`)) fail("docs/tools.md", `must say The ${TOOL_COUNT} tools`);
@@ -115,7 +115,12 @@ for (const [field, max] of Object.entries(limits)) {
 if (!openai.description || openai.description.length > 4000) fail(OPENAI, "description is required and at most 4000 characters");
 for (const field of ["version", "skills", "category"].filter((f) => !(openai[f] ?? face[f]))) fail(OPENAI, `${field} is required`);
 if (!openai.author?.name) fail(OPENAI, "author.name is required");
-if (openai.mcpServers || openai.apps || openai.hooks) fail(OPENAI, "the server address goes in the portal, not the package");
+if (openai.apps || openai.hooks) fail(OPENAI, "OpenAI rejects packages with apps or hooks");
+if (openai.mcpServers !== "./.mcp.json") fail(OPENAI, "mcpServers must be ./.mcp.json");
+const remote = json["openai/.mcp.json"]?.mcpServers?.["tera-ads"] ?? {};
+if (remote.url !== SERVER || remote.headers) fail("openai/.mcp.json", `tera-ads must point at ${SERVER} with no headers`);
+if (remote.extensions?.["com.openai"]?.auth?.client?.mode !== "dcr") fail("openai/.mcp.json", "OAuth must use dynamic client registration");
+if (JSON.stringify(remote).match(/clientSecret|client_secret/i)) fail("openai/.mcp.json", "never a client secret in the package");
 const caps = face.capabilities ?? [];
 if (!caps.length || caps.length > 20 || caps.some((c) => c.length > 120)) fail(OPENAI, "1-20 capabilities of at most 120 characters");
 const prompts = face.defaultPrompt ?? [];

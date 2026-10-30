@@ -7,10 +7,10 @@ description: Use when the user wants to find Meta ads or ad sets that spend mone
 
 ## Steps
 
-1. Ask the user for their target cost per purchase if they know it. If they don't, use twice the account's average cost per purchase over the same period as a flag, and say that this is a rough flag, not a rule.
-2. Call `get_insights` with `level="ad"`, `date_preset="last_14d"` and `limit=100`.
-3. List the ads that spent more than the target cost per purchase with no purchase, and the ads whose cost per purchase is more than twice the target. For each one show spend, purchases, cost per purchase and its ad set.
-4. If most of an ad set's ads are on the list, offer to pause the ad set instead. Pausing a campaign stops all of its ad sets and ads, so prefer the smallest level that does the job.
+1. Call `get_ads_review` with `date_preset="last_14d"`. Campaigns with the verdict `losing_money` cost more than they earn after this store's usual returns, at the owner's own costs. Its `economics` shows the break-even and the settings used.
+2. For each losing campaign, call `get_insights` with `level="ad"`, `object_id` set to the campaign, `date_preset="last_14d"` and `limit=100`, to find the ads that spend without sales.
+3. List what you found: each losing campaign with its spend and profit after returns, and inside it the ads that spent with no purchase. Campaigns marked `too_little_data` are not ready to judge; say so.
+4. If most of a campaign's ads are on the list, offer to pause the ad set or the campaign instead. Pausing a campaign stops all of its ad sets and ads, so prefer the smallest level that does the job.
 5. Ask the user which ones to pause. Don't pause anything they haven't picked.
 6. For each one picked, call `pause` with `object_id` and `object_type` set to `"ad"`, `"adset"` or `"campaign"`.
 
