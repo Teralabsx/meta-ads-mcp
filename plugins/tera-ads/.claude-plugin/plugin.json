@@ -1,0 +1,23 @@
+{
+  "name": "tera-ads",
+  "version": "1.0.0",
+  "description": "Meta Ads in Claude with approval before changes, a 7-day undo for pauses and budgets, and your store's profit after returns. Adds the Tera Ads MCP server and six skills.",
+  "author": {
+    "name": "Tera Labs",
+    "url": "https://teraads.co"
+  },
+  "homepage": "https://teraads.co/connect",
+  "repository": "https://github.com/Teralabsx/meta-ads-mcp",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://teraads.co/privacy",
+  "keywords": [
+    "meta-ads",
+    "facebook-ads",
+    "instagram-ads",
+    "mcp",
+    "shopify",
+    "profit",
+    "roas",
+    "advertising"
+  ]
+}

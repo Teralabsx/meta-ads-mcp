@@ -104,6 +104,24 @@ for (const skill of skills) {
 const count = { 6: "six" }[skills.length];
 if (!count || !text["README.md"].includes(`${count} skills`)) fail("README.md", `skill count must say ${skills.length}`);
 
+// The folder submitted to Claude's directory holds only the plugin, and stays identical to the root copy.
+const DIR = "plugins/tera-ads";
+const dirPlugin = json[`${DIR}/.claude-plugin/plugin.json`] ?? {};
+for (const field of ["name", "version", "repository", "license"]) {
+  if (dirPlugin[field] !== plugin[field]) fail(`${DIR}/.claude-plugin/plugin.json`, `${field} differs from .claude-plugin/plugin.json`);
+}
+if (text[`${DIR}/.mcp.json`] !== text[".mcp.json"]) fail(`${DIR}/.mcp.json`, "differs from .mcp.json");
+const dirSkills = readdirSync(join(ROOT, DIR, "skills"));
+for (const skill of new Set([...skills, ...dirSkills])) {
+  const file = `${DIR}/skills/${skill}/SKILL.md`;
+  if (text[file] !== text[`skills/${skill}/SKILL.md`]) fail(file, `differs from skills/${skill}/SKILL.md`);
+  if (!text[`${DIR}/README.md`]?.includes(`(skills/${skill}/SKILL.md)`)) fail(`${DIR}/README.md`, `skills table misses ${skill}`);
+}
+const ALLOWED = /^plugins\/tera-ads\/(\.claude-plugin\/(plugin\.json|icon\.png)|\.mcp\.json|README\.md|LICENSE|skills\/[a-z-]+\/SKILL\.md)$/;
+for (const file of Object.keys(text).filter((f) => f.startsWith(`${DIR}/`) && !ALLOWED.test(f))) {
+  fail(file, "the directory folder holds only plugin.json, the icon, .mcp.json, README.md, LICENSE and skills");
+}
+
 // The ChatGPT and Codex package (OpenAI's plugin portal limits).
 const OPENAI = "openai/.codex-plugin/plugin.json";
 const openai = json[OPENAI] ?? {};
