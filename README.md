@@ -1,4 +1,6 @@
 # Tera Ads: Meta Ads MCP with approval, undo and real profit
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-teralabsx-meta-ads-mcp-c5ce6f88/badge.svg)](https://www.tensorblock.co/mcp/servers/github-teralabsx-meta-ads-mcp-c5ce6f88)
+
 
 Connect your Meta (Facebook and Instagram) ads and your Shopify store to Claude, ChatGPT, Cursor, VS Code or Claude Code, then ask in your own words. Your AI reads your live campaigns and your store's profit after returns. It can also pause ads, turn them on, change budgets and build new campaigns, within the limits below.
 
